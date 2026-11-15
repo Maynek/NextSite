@@ -28,7 +28,7 @@ export default async function EpisodeIndex({
             <li key={id} className="my-4">
               <span className="font-bold sm:text-lg">{title}</span>
               <ul className="my-2 font-normal">
-                {episodes?.map(({id,title}:episode) => (
+                {episodes?.map(({id, title}:episode) => (
                   <li 
                     key={id}
                     className={`

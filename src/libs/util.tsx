@@ -8,14 +8,26 @@ const BASE_GLOSSARY_SITE_PATH:string  = '/novel/[novelId]/note';
 const BASE_NOTE_SITE_PATH:string      = '/novel/[novelId]/note/[noteId]';
 
 const BASE_DATA_URL = process.env.NEXT_PUBLIC_DATA_URL;
+const BASE_SHELF_PATH: string         = BASE_DATA_URL + '_shelf.json';
 const BASE_INDEX_DATA_PATH: string    = BASE_DATA_URL + '[novelId]/_index.json';
 const BASE_EPISODE_DATA_PATH: string  = BASE_DATA_URL + '[novelId]/[episodeId].json';
 const BASE_EPISODE_IMAGE_PATH: string = BASE_DATA_URL + '[novelId]/images/[imageFile]';
 const BASE_GLOSSARY_DATA_PATH: string = BASE_DATA_URL + '[novelId]/note/_glossary.json';
 const BASE_NOTE_DATA_PATH: string     = BASE_DATA_URL + '[novelId]/note/[noteId].json';
 
+export type item = {
+  id: string;
+  title: string;
+}
+
+export type group = {
+  id: string;
+  caption: string;
+  items: Array<item>;
+}
+
 export type episode = {
-  id:string;
+  id: string;
   title: string;
 }
 
@@ -57,6 +69,10 @@ export const getNoteSitePath = (
     return BASE_NOTE_SITE_PATH.replace('[novelId]', novelId).replace('[noteId]', noteId);
   };
 
+export const getShelfDataPath = () => {
+  return BASE_SHELF_PATH;
+};
+
 export const getIndexDataPath = (
   novelId:string
 ) => {
@@ -89,6 +105,12 @@ export const getNoteDataPath = (
 ) => {
   return BASE_NOTE_DATA_PATH.replace('[novelId]', novelId).replace('[noteId]', noteId);
 };
+
+export async function getShelfData() {
+  const path = getShelfDataPath();
+  const data = await fetch(path).then((res) => res.json());
+  return data;
+}
 
 export async function getIndexData(novelId:string) {
   const path = getIndexDataPath(novelId);
