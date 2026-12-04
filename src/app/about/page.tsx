@@ -8,7 +8,7 @@ export default function About() {
   return (
     <>
       <h1 className="font-bold text-3xl mb-4">このサイトについて</h1>
-      <p>Ada Maynek が執筆している Web 小説 を公開するためのサイトです。</p>
+      <p>エイダ＝メイネック(Ada Maynek)が執筆している Web 小説 を公開するためのサイトです。</p>
       <br />
       <br />
       <h1 className="font-bold text-3xl mb-4">プライバシーポリシー</h1>
